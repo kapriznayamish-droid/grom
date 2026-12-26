@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Битва за Капитолий · Академия Грома</title><link rel="stylesheet" href="events.css">
+<style>
+body{--a:#ff92c1}header a:last-child{padding:0;border:0}
+nav{display:grid;grid-template-columns:1fr 1fr;margin-top:24px}
+nav a{padding:14px 3px;text-align:center;font-size:clamp(15px,3vw,20px);border:2px solid var(--c);color:var(--c);background:#111d2e}
+nav a[aria-current]{background:var(--c);color:#0a101a}
+nav a:hover{border-color:white}
+.attack{--c:#ff92c1}.defense{--c:#82ded9}section{border-top:4px solid var(--c)}small{color:var(--c);font-weight:750;letter-spacing:.09em}h2{margin:10px 0}
+</style></head><body><main><header><a href="index.html#events">← События альянса</a></header>
+<h1>Битва за Капитолий</h1><p>Выберите задачу альянса на этот бой.</p>
+<nav aria-label="Задача альянса"><a class="attack" href="#attack">Нападение</a><a class="defense" href="#defense">Защита</a></nav>
+<section class="attack" id="attack"><small>ГАЙД В ПОДГОТОВКЕ</small><h2>Захват Капитолия</h2><p>Здесь разберём, как подготовиться к атаке, выбрать цель и согласовать захват с союзниками.</p></section>
+<section class="defense" id="defense"><small>ГАЙД В ПОДГОТОВКЕ</small><h2>Оборона Капитолия</h2><p>Здесь разберём, как распределить оборону, удержать позиции и вовремя отправить подкрепление.</p></section>
+</main><script>
+function switchGuide(){
+ const active=location.hash==='#defense'?'defense':'attack';
+ document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==active);
+ document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+window.addEventListener('hashchange',switchGuide);switchGuide()
+</script></body></html>
