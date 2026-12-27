@@ -1,8 +1,98 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Академия альянса Гром</title><link rel="stylesheet" href="bar.css"><style>
 *{box-sizing:border-box}body{margin:auto;width:min(1140px,94%);background:#0a101a;color:#f2f6fa;font:16px/1.5 system-ui}.gbar{width:100%}h1{font-size:clamp(30px,4vw,52px);letter-spacing:-.04em;margin:32px 0 24px;line-height:1.12}h1 span{color:#ffbf64}main{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:40px}article{--a:#ffc16b;background:#121d2b;border:1px solid #324055;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}article+article{--a:#80e9ca}.art{position:relative;display:block;background:linear-gradient(110deg,#311d29,#a54c33 60%,#ffb75b);color:#ffe29a}.art svg{display:block;width:100%}.art strong{position:absolute;left:6%;top:50%;transform:translateY(-50%) skew(-10deg);font:1000 clamp(80px,9vw,126px)/1 Arial;letter-spacing:-.08em;color:#fff6df;text-shadow:0 5px #a05129}article+article .art{background:linear-gradient(110deg,#102431,#3c957c 68%,#80d9ae);color:#b2f7be}article+article strong{color:#defff6;text-shadow:0 5px #246860}.content{padding:24px;flex:1;display:flex;flex-direction:column}h2{font-size:clamp(24px,2.5vw,32px);line-height:1.15;margin:6px 0}small{font-weight:800;color:var(--a);letter-spacing:.12em}p{color:#b8c7dc;margin:8px 0 22px}a{text-decoration:none;color:inherit}a:hover{filter:brightness(1.15)}.actions{display:flex;gap:9px;margin-top:auto}.actions a{background:var(--a);color:#101928;padding:15px 8px;flex:1;text-align:center;border-radius:11px;font-weight:850}.actions a+a{flex:1.65;background:#352c24;color:var(--a);border:1px solid var(--a)}.actions a:hover{box-shadow:0 0 0 2px white}.topics{border-top:1px solid #304054;padding-top:16px;margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}.topics a{display:flex;align-items:center;gap:10px;padding:8px 0;font-weight:600;font-size:15px}.topics b{color:var(--a);font-size:13px;min-width:20px}.topics a:hover{color:var(--a)}@media(max-width:790px){main{grid-template-columns:1fr}.content{padding:18px}h1{margin:20px 0}.actions a,.topics a{font-size:14px}.topics{gap:4px}.actions a{padding:13px 2px}.art strong{font-size:20vw}}@media(max-width:370px){.topics a{font-size:13px;gap:4px}.content{padding:13px}}
 .events{display:grid;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.events .content{padding:20px}.events .actions{flex-direction:column}.events .actions a{flex:auto!important;padding:12px 4px}@media(max-width:700px){.events{grid-template-columns:1fr}.events .actions{flex-direction:row;flex-wrap:wrap}.events .actions a{min-width:145px}}@media(max-width:430px){.events .actions{flex-direction:column}}</style>
-<div class="gbar" role="navigation" aria-label="Академия"><a href="index.html"><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 1H31L18 16H29L4 40L12 22H1Z"/></svg>ГРОМ</a><a href="index.html" aria-current="page">Главная</a><a href="vs.html">VS</a><a href="s1.html"><span class="long">Сезон</span>S1</a></div>
-<h1>Академия альянса <span>Гром</span></h1><main>
+<style>
+:root{--gh:calc(56px + env(safe-area-inset-top,0px));--sub:0px}
+html:root{scroll-padding-top:calc(var(--gh) + var(--sub) + 10px)}
+body:has(>.ga){padding-top:0}
+.ga,.ga *{box-sizing:border-box}
+.ga{position:sticky;top:0;z-index:90;color:#eaf0fa;font:650 15px/1.2 system-ui;background:#0c1421;height:var(--gh);padding-top:env(safe-area-inset-top,0px);isolation:isolate}
+
+.ga:before{content:"";position:absolute;inset:0;box-shadow:0 0 0 100vmax #0c1421;clip-path:inset(0 -100vmax);background:#0c1421;border-bottom:1px solid #2b394c;z-index:-1}
+.ga-row{display:flex;gap:8px;align-items:center;max-width:1280px;width:100%;margin:auto;height:56px;padding:0 8px}
+.ga a,.ga button{display:flex;align-items:center;justify-content:center;color:#d4e0ee;font:inherit;text-decoration:none;min-height:42px;padding:0 14px;border-radius:10px;border:1px solid transparent;cursor:pointer;background:none;margin:0;width:auto}
+.ga .ga-logo{padding:0;gap:6px;margin-right:auto;letter-spacing:1px;font-weight:900;font-size:18px;color:white}
+.ga svg{width:22px;height:24px;flex-shrink:0}
+.ga a:hover,.ga button:hover,.ga a:focus-visible,.ga button:focus-visible{border-color:#ffc161}
+.ga a[aria-current]{background:#ffc165;color:#101722}
+.ga button{background:#1b293d;border-color:#34465f;padding:0 11px;gap:7px}
+.ga button[aria-expanded=true]{color:#ffc165;border-color:currentColor}
+.ga button[aria-expanded=true] path{d:path("M5 5L19 19M19 5L5 19")}
+#ga-sheet{position:fixed;inset:var(--gh) 0 0;background:#030912b8;overflow:auto;overscroll-behavior:contain;padding:6px 10px 24px}
+#ga-sheet[hidden]{display:none}
+.ga-box{max-width:470px;margin-left:auto;margin-right:max(0px,calc((100vw - 1280px)/2));background:#101b2b;border:1px solid #34465d;border-radius:16px;padding:0 14px 16px;box-shadow:0 16px 45px #0007}
+.ga-label{margin:18px 0 9px;color:#ffca7d;font:800 12px/1.25 system-ui;text-transform:uppercase;letter-spacing:1.3px}
+.ga-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.ga-list a{background:#1b293d;border-color:#2c4059;font-size:14px;padding:6px 10px;justify-content:flex-start;min-height:46px}
+.ga-list a:only-child{grid-column:1/-1}
+html:has(#ga-sheet:not([hidden])){overflow:hidden}
+html:has(body.start){--sub:54px}
+html:has(body.top){--sub:var(--top-height,104px)}
+body.start menu#days,body.top main menu{position:sticky;top:var(--gh);margin-top:8px;padding:6px 0;background:#0a101a;z-index:12}
+body.start menu#days a{min-height:42px;padding:0;font-size:15px}
+body.start menu#days a.active{background:#ffc165;color:#101722}
+body.top main menu{grid-template-columns:repeat(7,minmax(0,1fr))}
+body .menu{top:calc(var(--gh) + 8px);max-height:calc(100dvh - var(--gh) - 18px)}
+@media(max-width:850px){body.top main menu{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:650px){.ga-row{padding:0 4px;gap:2px;justify-content:space-between}.ga .ga-logo{margin:0;min-width:24px}.ga span{display:none}.ga a,.ga button{padding:0 clamp(5px,2.2vw,12px);font-size:14px;min-width:38px}.ga button{padding:0 8px}.ga-list a{padding:5px 8px;font-size:13px}}
+@media(max-width:365px){.ga-row{padding:0}.ga a,.ga button{font-size:13px;padding:0 5px;min-width:33px}.ga button{padding:0 6px}.ga .ga-logo{min-width:18px}.ga svg{width:18px}}
+ .ga-row a{white-space:nowrap}
+@media(max-width:820px){.ga-row a,.ga-row button{font-size:14px;padding:0 7px}.ga-row{gap:2px}.ga-row .ga-logo{padding:0}.ga-row button span{display:none}}
+@media(max-width:650px){.ga-row a[href="train.html"]{font-size:0}.ga-row a[href="train.html"]:after{content:"Поезд";font-size:14px}.ga-row a,.ga-row button{min-width:0;padding:0 4px}.ga-row .ga-logo{display:none}.ga-row button{min-width:30px}.ga-row{gap:1px;padding:0}}
+@media(max-width:375px){.ga-row a,.ga-row a[href="train.html"]:after{font-size:12px}.ga-row a,.ga-row button{padding:0 2px}}
+@media print{.ga{display:none}}
+</style><div class="ga" role="navigation" aria-label="Академия"><div class="ga-row"><a class="ga-logo" href="index.html" aria-label="Гром"><svg viewBox="0 0 32 40" fill="#ffc165"><path d="M16 1H31L18 16H29L4 40L12 22H1Z"/></svg><span>ГРОМ</span></a><a href="index.html" aria-current="page">Главная</a><a href="train.html">Поезд альянса</a><a href="vs.html">ВС</a><a href="index.html#events">События</a><a href="s1.html">S1</a><button type="button" id="ga-toggle" aria-label="Все разделы" aria-controls="ga-sheet" aria-expanded="false"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5H21M3 12H21M3 19H21"/></svg><span>Меню</span></button></div><div id="ga-sheet" hidden><div class="ga-box"><div class="ga-label">Поезд альянса</div><div class="ga-list"><a href="train.html">Списки на неделю</a><a href="train.html#rules">Правила посадки</a></div><div class="ga-label">Дуэль альянсов</div><div class="ga-list"><a href="vs.html">ВС по дням</a><a href="top.html">ХОЧУ в топ по ВС!</a><a href="radar.html">Радар и ГКМ</a><a href="top.html#s4">Магазины</a><a href="wing.html">Ведомые</a><a href="vs.html#calendar">Календарь</a></div><div class="ga-label">События альянса</div><div class="ga-list"><a href="ambush.html">Засада</a><a href="pandora.html">Пандора</a><a href="volcano.html">Вулкан</a><a href="siege.html">Осада зомби</a><a href="capitol.html">Капитолий</a><a href="raid.html">Рейд на соперника</a></div><div class="ga-label">Сезон S1</div><div class="ga-list"><a href="s1.html">Первая неделя · Облучённая земля</a></div></div></div></div><script>
+(()=>{const box=document.getElementById('ga-sheet'),btn=document.getElementById('ga-toggle');
+function show(v){box.hidden=!v;btn.setAttribute('aria-expanded',String(v));btn.setAttribute('aria-label',v?'Закрыть меню':'Все разделы');if(!v)btn.focus({preventScroll:true})}
+btn.onclick=()=>show(box.hidden);
+box.onclick=e=>{if(e.target===box||e.target.closest('a'))show(false)};
+document.addEventListener('keydown',e=>{if(!box.hidden&&e.key==='Escape')show(false)});
+document.addEventListener('focusin',e=>{if(!box.hidden&&!e.target.closest('.ga'))show(false)});
+window.addEventListener('pageshow',e=>{if(e.persisted&&!box.hidden)show(false)});
+document.addEventListener('DOMContentLoaded',()=>{let m=document.querySelector('body.top main menu');if(m)new ResizeObserver(()=>document.documentElement.style.setProperty('--top-height',m.offsetHeight+'px')).observe(m)})
+})();
+</script>
+<h1>Академия альянса <span>Гром</span></h1><main><style>
+main>.rail-feature{--a:#a9bdff;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(110deg,#1c305b,#131f34)}
+.rail-feature .art{background:#152043;display:grid;align-items:center;overflow:hidden}.rail-feature svg{height:100%;min-height:185px;object-fit:cover}
+.rail-feature .content{padding:20px 25px}.rail-feature p{margin:6px 0 16px}.rail-feature .actions a{padding:12px 6px}.rail-feature .actions a+a{flex:.7;background:#1b2d50}
+@media(max-width:790px){main>.rail-feature{grid-template-columns:1fr}.rail-feature .content{padding:17px}.rail-feature svg{min-height:0;height:auto}.rail-feature .actions a{font-size:14px}}
+</style>
+<section class="rail-feature" style="border-radius:22px;overflow:hidden;border:1px solid #40527c">
+<a class="art" href="train.html" aria-label="Поезд альянса — расписание"><svg viewBox="0 0 560 216" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#14234a"/><stop offset=".58" stop-color="#687bca"/><stop offset="1" stop-color="#ffbc8a"/></linearGradient>
+<linearGradient id="steel" x2=".25" y2="1"><stop stop-color="#e1ebff"/><stop offset=".48" stop-color="#7996ed"/><stop offset=".49" stop-color="#3e5fbb"/><stop offset="1" stop-color="#192959"/></linearGradient>
+<linearGradient id="beam"><stop stop-color="#ffe8a8" stop-opacity="0"/><stop offset="1" stop-color="#fff4bd" stop-opacity=".95"/></linearGradient>
+<g id="windows" fill="#ffdfa1"><path d="M0 0h14v16H0zM20 0h14v16H20zM40 0h14v16H40zM60 0h14v16H60z"/></g>
+</defs>
+<path fill="url(#dusk)" d="M0 0H560V216H0z"/><circle cx="181" cy="105" r="91" fill="#ffe1ab"/>
+<path fill="#6372ad" d="M0 79l50-28 53 50 40-23 75 51 70-41 47 18 96-68 46 33 83-53v180H0z"/>
+<path fill="#32447d" d="M0 127l72-36 46 30 42-11 90 42 67-25 90-55 36 23 117-48v127H0z"/>
+<path fill="#172447" d="M0 161l79-39 127 37 354-44v101H0z"/>
+<g stroke="#263765" fill="none" stroke-width="3"><path d="M46 152V46h51M414 105V20h48M0 32l88 14 364-27 108 3M88 46l-42 26m368-29 38-24"/></g>
+<g stroke="#8198d8" stroke-width="3"><path d="M12 216l548-91M126 216l434-87M345 216l215-71"/></g>
+<g transform="matrix(1 -.12 0 1 0 0)">
+<path d="M326 134h244v68H326z" fill="url(#steel)"/><path d="M338 145h230v29H338z" fill="#142240"/>
+<use href="#windows" x="360" y="151"/><use href="#windows" x="470" y="151"/>
+<path d="M336 157h224" stroke="#131e42" stroke-width="3"/><path d="M338 181h222" stroke="#ffbf64" stroke-width="5"/>
+<path d="M446 135v67M551 135v67" stroke="#0c1734" stroke-width="9"/>
+<path fill="#101933" d="M113 181l207-5 25 26-22 15H105z"/>
+<path d="M101 199l13-49 46-42h173l12 18v71l-142 15z" fill="url(#steel)" stroke="#16254d" stroke-width="3"/>
+<path d="M101 199l13-49 46-42h78l-29 47-6 57z" fill="#2b4387"/>
+<path d="M119 150l45-36h62l-23 38z" fill="#111e40"/><path d="M173 114l-32 36h23l27-36z" fill="#415991"/>
+<path d="M219 152l25-37h79l11 12v25z" fill="#131f40"/><path d="M230 146l16-25h26v25z" fill="#ffda8a"/>
+<path d="M104 186l100 9 141-15" stroke="#ffba56" stroke-width="7" fill="none"/>
+<path d="M100 201l108 10-10 9-102-10z" fill="#0c1839"/>
+<path d="M154 159l-14 14h10l-6 11 22-17h-10l7-8z" fill="#ffcc6a"/>
+<path d="M-10 159l128 9v9l-128 28z" fill="url(#beam)"/>
+<path d="M111 168h17v8h-17zM177 171h20v9h-20z" fill="#fffbd4"/>
+<g fill="#111c3d" stroke="#6376ae" stroke-width="3"><circle cx="234" cy="208" r="10"/><circle cx="263" cy="205" r="10"/><circle cx="316" cy="201" r="10"/></g>
+<path d="M285 127h38m-38 7h38m-38 7h38" stroke="#667ec4" stroke-width="3"/>
+</g></svg></a>
+<div class="content"><small>КАЖДЫЙ ДЕНЬ　/　15:00 МСК</small><h2>Поезд альянса</h2><p>Найди свой рейс по нику. Узнай, кто ведёт поезд, кто едет VIP и за что дали дополнительную поездку.</p>
+<div class="actions"><a href="train.html">Списки на неделю →</a><a href="train.html#rules">Правила</a></div></div></section>
+
 <article><a class="art" href="vs.html" aria-label="Дуэль альянсов"><svg viewBox="0 0 560 184" aria-hidden="true"><circle cx="411" cy="107" r="94" fill="currentColor"/><g fill="#0a1220"><path opacity=".26" d="M145 167L300 70L363 116L441 66L490 87L560 22V184H145Z"/><path opacity=".48" d="M0 96L118 141L225 95L306 139L385 105L427 129L560 71V184H0Z"/><path opacity=".75" d="M0 126L201 167L330 145L430 161L560 114V184H0Z"/></g>
 <g fill="#201a23" transform="translate(415 90) rotate(-24)"><path d="M0 -78L8 -60L10 -13L69 23V33L9 18L6 46L24 59V66L0 60L-24 66V59L-6 46L-9 18L-69 33V23L-10 -13L-8 -60Z"/><path fill="#ffd988" d="M-4 -48L0 -58L4 -48L4 -30L0 -35L-4 -30Z"/></g><path fill="#ffdb82" d="M286 0L213 86L250 77L192 167L286 62L252 68L321 0Z"/></svg><strong>VS</strong></a>
 <div class="content"><small>ДУЭЛЬ АЛЬЯНСОВ</small><h2>ВС по дням</h2><p>С нуля — действия, предметы и очки. В топ — золотые рейсы, выбор добычи и приёмы «Грома».</p><div class="actions"><a href="vs.html">С нуля</a><a href="top.html">ХОЧУ в топ по ВС!</a></div><div class="actions" style="margin:10px 0"><a style="flex:1" href="radar.html">Радар и календарь ВС + ГКМ →</a></div><div class="topics"><a href="vs.html#s6"><b>Пн</b>Истребитель</a><a href="vs.html#s7"><b>Вт</b>Стройка</a><a href="vs.html#s8"><b>Ср</b>Наука</a><a href="vs.html#s9"><b>Чт</b>Герои</a><a href="vs.html#s10"><b>Пт</b>Войска</a><a href="vs.html#s11"><b>Сб</b>Бои</a><a href="vs.html#s5"><b>Вс</b>Запасы</a><a href="top.html#s4"><b>＋</b>Магазины</a></div></div></article>
